@@ -1,0 +1,27 @@
+from flask import Flask, render_template, request
+
+app = Flask(__name__)
+
+@app.route("/", methods=["GET", "POST"])
+def index():
+    profile_data = None
+    
+    if request.method == "POST":
+        name = request.form.get("name", "").strip()
+        bio = request.form.get("bio", "").strip()
+        image_url = request.form.get("image_url", "").strip()
+        
+        # Fallback avatar if the user leaves the image URL blank
+        if not image_url:
+            image_url = "https://via.placeholder.com/150"
+            
+        profile_data = {
+            "name": name,
+            "bio": bio,
+            "image_url": image_url
+        }
+        
+    return render_template("index.html", profile=profile_data)
+
+if __name__ == "__main__":
+    app.run(debug=True)
